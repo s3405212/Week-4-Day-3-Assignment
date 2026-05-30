@@ -1,0 +1,46 @@
+extends layout
+
+block content
+  include includes/nav.pug
+
+  div.container.listing-reg
+    h1 Simple Kitchen Registration Form
+    -data = data || {}
+
+    if errors
+      ul.my-errors
+        for error in errors
+          li= error.msg
+
+    form(action='/form' method='POST' class='form-registration')
+      label(for='name') Name:
+      input(
+        type='text'
+        id='name'
+        name='name'
+        class='form-control'
+        value=data.name
+      )
+
+      label(for='email') Email:
+      input(
+        type='email'
+        id='email'
+        name='email'
+        class='form-control'
+        value=data.email
+      )
+
+      label(for='message') Favorite Recipe / Message:
+      textarea(
+        id='message'
+        name='message'
+        class='form-control'
+        rows='4'
+      )= data.message
+
+      input(
+        type='submit'
+        value='Submit'
+        class='btn btn-lg btn-primary btn-block'
+      )
